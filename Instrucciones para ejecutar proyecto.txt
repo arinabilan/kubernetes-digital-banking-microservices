@@ -1,0 +1,44 @@
+Instrucciones para ejecutar el proyecto en caso de que existe minikube, y todos correspondientes deployements, services y pods están corriendo y base de datos para cada microservicio ya existe con usuario arina y contraseña 1234, también es importante que esté corriendo Docker con todas imágenes previas:
+
+1) Minikube tiene que estar en ejecución, para esto se revisa con el comando por el terminal con permisos de administrador: 
+minikube status
+
+Si minikube está ejecutándose debe aparecer lo siguiente:
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+Si esto no aparece, ejecutar el minikube con el siguiente comando, en caso de tener minikube con hiper-v:
+minikube start --driver=hyperv
+
+2) Ejecutar el archivo restart.bat desde el terminal con permiso de administrador desde el mismo directorio donde se encuentra el archivo y seguir los pasos indicados por la terminal.
+
+3) Por la mismo terminal hacer un túnel del backend con pod de dateway service:
+-Obtener pod con el comando:
+kubectl get pods
+-Obtener services con el comando:
+kubectl get services
+-Obtener IP con el comando:
+minikube ip
+
+-Establecer túnel con el comando:
+kubectl port-forward pod-gateway-service 8090:8090
+
+Ejemplo de uso:
+kubectl port-forward gateway-service-66d9fbd685-c9r8q 8090:8090
+gateway-service-66d9fbd685-c9r8q es el pod de Gateway service, lo que se obtuvo con el comando kubectl get pods
+
+4) Entrar a la aplicación a la pagina principal por navegador con ip de minikube y puerto de frontend:
+http://IPminikube:port-frontend/
+
+ejemplo de uso:
+http://172.22.212.55:30473/
+
+172.22.212.55 es Ip de minikube que se obtuvo con el comando:
+minikube ip
+
+30473 - es el puerto de frontend, lo que se obtuvo con el comando:
+kubectl get services

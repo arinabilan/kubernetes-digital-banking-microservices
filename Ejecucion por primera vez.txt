@@ -1,0 +1,105 @@
+Esta instrucción sirve si el proyecto está ejecutando recién por primera vez y aun no había iniciado minikube, o después de eliminar minikube con el comando:
+minikube delete
+
+NOTA: las imágenes en Docker ya deben existir con el proyecto y Docker debe estar corriendo. Si en mysql pide password - es 1234, para base de datos de todos microservicios.
+Al ejecutar la aplicación web desde cero, existe solo 1 usuario el cual corresponde a ejecutivo que se encuentra en la base de datos de microservicio Loanevaluation, por lo que para saber si aplicación funcionó, pinchar "Entrar como ejecutivo", con email: andres.lagos@usach.cl, y contraseña: 123, si todo está funcionando debería poder entrar, y si no funciona aparece mensaje que contraseña esta incorrecta. Al ejecutar las instrucciones de despliegue por primera vez, al terminar el paso numero 15), cada microservicio ya tiene una base de datos con usuario arina y contraseña 1234.
+
+Instrucciones:
+1) Eliminar minikube con el comando:
+minikube delete
+
+2) Configurar memoria de minikube de forma permanente, esto es importante hacer luego del paso 1), o cuando aun no se inicia el minikube en general. Este paso sirve para que la aplicación web funciona rápido, porque sin este comando por defecto se asigna una cierta cantidad de memoria RAM para minikube, lo que dependiendo de computador puede resultar poco y ejecución de la aplicación puede estar muy lenta y afectar su buen funcionamiento. El comando:
+
+minikube config set memory 8192
+
+Este comando asigna 8192 de memoria, que corresponde a 8Giga Ram, esto es harto debido que en caso de el PC en cual se ejecutó el proyecto se utilizó un computador que tiene 24Giga Ram, en caso tener menos RAM, asignar menor cantidad. En caso que se asignó poco memoria y ejecución está lenta de la aplicación, volver al paso 1), eliminar minikube y hacer todo desde cero, asignando mas menoria, y probando de nuevo la ejecución.
+
+3) Reiniciar Minikube, en este caso como minikube se ocupó con Hyper-V, el comando viene con hyperv:
+minikube start --driver=hyperv
+
+4) Este paso no es necesario. Después de iniciar Minikube, se puede confirmar que está utilizando cantidad de memoria que se asignó con el siguiente comando:
+minikube config view
+
+5) Desde este paso en adelante es desplegar la aplicación al minikube. Los pasos se hacen desde el directorio con archivos a desplegar. 
+Se despliega configMap de MySQL:
+kubectl apply -f mysql-config-map.yml
+
+6) Se despliega secretos de MySQL:
+kubectl apply -f mysql-secret.yml
+
+7) Se despliega configService:
+kubectl apply -f configService.yml
+
+8) Se despliega EurekaService:
+kubectl apply -f eurekaService.yml
+
+9) Se despliega el Gateway:
+kubectl apply -f gateway-service.yml
+
+10) Desplegar microservicio Simulate:
+	10.1) Se despliega yaml de base de datos de microservicio:
+	kubectl apply -f simulate-db-deployment.yml
+
+	10.2) Se revisa pod de base de datos de microservicio:
+	kubectl get pods
+
+	10.3) Se copia script de sql desde maquina local al pod especifico de minikube:
+	kubectl cp init-simulate.sql pod:init-simulate.sql
+
+	En vez de pod, colocar el pod especifico, ejemplo:
+	kubectl cp init-simulate.sql simulate-db-deployment-69d9fc9ffb-dlxb5:init-simulate.sql
+
+	10.4) Acceder al interior del contenedor en un pod de Kubernetes:
+	kubectl exec -it pod -- /bin/bash
+
+	Ejemplo de uso:
+	kubectl exec -it simulate-db-deployment-69d9fc9ffb-dlxb5 -- /bin/bash
+
+	10.5) Cargar el script SQL en la base de datos MySQL dentro del contenedor, con el propósito de poblar la base de datos con datos o estructuras específicas usando el archivo SQL:
+	mysql -u root -p < /init-simulate.sql
+	
+	salir de myqsl con exit
+
+	10.6) Desplegar deployment de microservicio:
+	kubectl apply -f simulate-deployment.yml
+
+11) Desplegar microservicio Register:
+	11.1) kubectl apply -f register-db-deployment.yml
+	11.2) kubectl get pods
+	11.3) kubectl cp init-register.sql pod:init-register.sql
+	11.4) kubectl exec -it pod -- /bin/bash
+	11.5) mysql -u root -p < /init-register.sql
+	salir con exit
+	11.6) kubectl apply -f register-deployment.yml
+
+12) Desplegar microservicio Solicitude:
+	12.1) kubectl apply -f solicitude-db-deployment.yml
+	12.2) kubectl get pods
+	12.3) kubectl cp init-solicitude.sql pod:init-solicitude.sql
+	12.4) kubectl exec -it pod -- /bin/bash
+	12.5) mysql -u root -p < /init-solicitude.sql
+	salir con exit
+	12.6) kubectl apply -f solicitude-deployment.yml
+
+13) Desplegar microservicio Loanevaluation:
+	13.1) kubectl apply -f loanevaluation-db-deployment.yml
+	13.2) kubectl get pods
+	13.3) kubectl cp init-loanevaluation.sql pod:init-loanevaluation.sql
+	13.4) kubectl exec -it pod -- /bin/bash
+	13.5) mysql -u root -p < /init-loanevaluation.sql
+	salir con exit
+	13.6) kubectl apply -f loanevaluation-deployment.yml
+
+14) Desplegar microservicio Tracking:
+	14.1) kubectl apply -f tracking-db-deployment.yml
+	14.2) kubectl get pods
+	14.3) kubectl cp init-tracking.sql pod:init-tracking.sql
+	14.4) kubectl exec -it pod -- /bin/bash
+	14.5) mysql -u root -p < /init-tracking.sql
+	salir con exit
+	14.6) kubectl apply -f tracking-deployment.yml
+
+15) Desplegar microservicio Frontend:
+kubectl apply -f frontend-deployment.yml
+
+16) Seguir los pasos de archivo "Instrucciones para ejecutar el proyecto"

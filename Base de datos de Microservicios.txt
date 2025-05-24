@@ -1,0 +1,73 @@
+Todos Microservicios están con la base de datos con usuario arina y contraseña 1234. Cada base de datos se crea automáticamente al desplegar por primera vez la aplicación web al minikube.
+Para acceder a base de datos desde terminal cmd con permisos de administrador a cualquier microservicio, primero se debe obtener los pods, con el comando:
+kubectl get pods
+
+A continuación un ejemplo de uso para microservicio Loanevaluation:
+
+1) Comando:
+kubectl get pods
+
+Respuesta:
+
+NAME                                            READY   STATUS    RESTARTS   AGE
+configservice-7b9df598cb-kqvt9                  1/1     Running   0          20m
+eurekaservice-78499588d4-vq58d                  1/1     Running   0          20m
+frontend-f7d588f4d-mb8md                        1/1     Running   0          20m
+gateway-service-647496b557-74s6x                1/1     Running   0          20m
+loanevaluation-86957dc4f-j2l7p                  1/1     Running   0          20m
+loanevaluation-db-deployment-786c558ff8-vrfxf   1/1     Running   0          20m
+register-db-deployment-7879fb8b6b-vl8d4         1/1     Running   0          20m
+register-dc5db4568-jcqmw                        1/1     Running   0          20m
+simulate-6ff687f59b-g6prt                       1/1     Running   0          20m
+simulation-db-deployment-8b89456db-bnsrh        1/1     Running   0          20m
+solicitude-845d7dfd98-fccrx                     1/1     Running   0          20m
+solicitude-db-deployment-d68d9769f-wdqfs        1/1     Running   0          20m
+tracking-5d9cc784b7-s2lfv                       1/1     Running   0          20m
+tracking-db-deployment-78bfb7594-5twqf          1/1     Running   0          20m
+
+2) Acceder al pod:
+kubectl exec -it loanevaluation-db-deployment-786c558ff8-vrfxf -- /bin/bash
+
+3) Acceder a la base de datos con usuario arina:
+bash-5.1# mysql -u arina -p
+
+4) Mostrar base de datos existentes:
+show databases;
+
+Respuesta:
++----------------------------+
+| Database                   |
++----------------------------+
+| bankservice-loanevaluation |
+| information_schema         |
+| performance_schema         |
++----------------------------+
+3 rows in set (0.003 sec)
+
+
+5) Usar base de datos bankservice-loanevaluation:
+use bankservice-loanevaluation;
+
+6) Mostrar tablas de base de datos:
+show tables;
+
+Respuesta:
++--------------------------------------+
+| Tables_in_bankservice-loanevaluation |
++--------------------------------------+
+| executives                           |
++--------------------------------------+
+1 row in set (0.002 sec)
+
+7) Revisar contenido de la tabla:
+select * from executive;
+
+Respuesta:
++----+-----------------------+--------+----------+---------+---------+
+| id | email                 | name   | password | phone   | surname |
++----+-----------------------+--------+----------+---------+---------+
+|  1 | andres.lagos@usach.cl | Andres | 123      | 9873456 | Lagos   |
++----+-----------------------+--------+----------+---------+---------+
+1 row in set (0.001 sec)
+
+8) exit para salir de MySQL y después exit para salir del pod.

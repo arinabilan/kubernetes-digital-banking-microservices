@@ -1,0 +1,47 @@
+Esta instrucción corresponde al caso de que se borraron todos los services, deployements, pods, configmap y secret, sin embargo volúmenes de persistencia sí existen.
+Para revisar que existen volúmenes de persistencia, después de prender minikube, por la consola con permisos de administrador ejecutar:
+kubectl get pvc
+
+En caso de que se borraron volúmenes de persistencia también, acceder a la instrucción "Ejecución por primera vez"
+
+Instrucción:
+TODO SE HACE CMD CON PERMISOS DE ADMINISTRADOR, DESDE EL MISMO DIRECTORIO DONDE SE ENCUANTRAN LOS ARCHIVOS QUE SE VAN A DESPLEGAR
+MUY IMPORTANTE: los pasos de despliegue se debe siguir exactamente en el  mismo orden
+
+1) Desplegar yml de configmap:
+kubectl apply -f mysql-config-map.yml
+
+2) Desplegar yml de secret:
+kubectl apply -f mysql-secret.yml
+
+3) Desplegar yml de configService:
+kubectl apply -f configService.yml
+
+4) Desplegar yml de eurekaService:
+kubectl apply -f eurekaService.yml
+
+5) Desplegar yml de gateway-service:
+kubectl apply -f gateway-service.yml
+
+6) Desplegar microservicio Simulate:
+kubectl apply -f simulate-db-deployment.yml
+kubectl apply -f simulate-deployment.yml
+
+7) Desplegar microservicio Register:
+kubectl apply -f register-db-deployment.yml
+kubectl apply -f register-deployment.yml
+
+8) Desplegar microservicio Solicitude:
+kubectl apply -f solicitude-db-deployment.yml
+kubectl apply -f solicitude-deployment.yml
+
+9) Desplegar microservicio Loanevaluation:
+kubectl apply -f loanevaluation-db-deployment.yml
+kubectl apply -f loanevaluation-deployment.yml
+
+10) Desplegar microservicio Tracking:
+kubectl apply -f tracking-db-deployment.yml
+kubectl apply -f tracking-deployment.yml
+
+11) Desplegar microservicio Frontend:
+kubectl apply -f frontend-deployment.yml

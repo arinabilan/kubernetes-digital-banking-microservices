@@ -1,0 +1,49 @@
+Este archivo explica como generar imágenes docker del proyecto.
+NOTA: cambiar aribakan por su usuario docker
+
+Para microservicios backends, los que son configService, eurekaService, gateway-service, loanEvaluation, register, simulate, solicitude y tracking, cada uno se requiere abrir con Intellij IDEA, presionar el botón que está a la derecha que se llama Maven, entrar al campo Lifecycle, y apretar primero clean - lo que va a hacer es eliminar carpeta target en caso de que existe, esta carpeta contiene lo compilado de microservicio y nosotros nos interesa .jar para imagen de docker. Después de esto hay que hacer la carpeta target y para esto se requiere presionar package, esto va a generar carpeta target.
+
+A continuación ejecutar:
+docker build -t aribakan/loanevaluation:latest .
+docker push aribakan/loanevaluation:latest
+
+
+En caso de Frontend, lo que se limpia es carpeta dist:
+comando para clean es:
+rm -rf dist (en caso de linux)
+Remove-Item -Recurse -Force .\dist (en caso de windows)
+
+
+Después ejecutar:
+npm run build
+docker build -t aribakan/frontend-microservicios:latest .
+docker push aribakan/frontend-microservicios:latest
+
+-----------------------------------------------------------------------------
+
+docker build -t aribakan/frontend-microservicios:latest .
+docker push aribakan/frontend-microservicios:latest
+
+docker build -t aribakan/configservice:latest .
+docker push aribakan/configservice:latest
+
+docker build -t aribakan/eurekaservice:latest .
+docker push aribakan/eurekaservice:latest
+
+docker build -t aribakan/gateway-service:latest .
+docker push aribakan/gateway-service:latest
+
+docker build -t aribakan/simulate:latest .
+docker push aribakan/simulate:latest
+
+docker build -t aribakan/register:latest .
+docker push aribakan/register:latest
+
+docker build -t aribakan/solicitude:latest .
+docker push aribakan/solicitude:latest
+
+docker build -t aribakan/loanevaluation:latest .
+docker push aribakan/loanevaluation:latest
+
+docker build -t aribakan/tracking:latest .
+docker push aribakan/tracking:latest
