@@ -1,5 +1,5 @@
 # Usar la imagen base de OpenJDK 17 (Debian/Ubuntu)
-FROM openjdk:17-buster
+FROM eclipse-temurin:17-jre
 
 # Actualizar el sistema e instalar Git (en Debian/Ubuntu)
 RUN apt-get update && apt-get install -y git

@@ -15,8 +15,10 @@ Si esto no aparece, ejecutar el minikube con el siguiente comando, en caso de te
 minikube start --driver=hyperv
 
 2) Ejecutar el archivo restart.bat desde el terminal con permiso de administrador desde el mismo directorio donde se encuentra el archivo y seguir los pasos indicados por la terminal.
+Ejecuta:
+.\restart.bat
 
-3) Por la mismo terminal hacer un túnel del backend con pod de dateway service:
+3) Por la misma terminal hacer un túnel del backend con pod de dateway service:
 -Obtener pod con el comando:
 kubectl get pods
 -Obtener services con el comando:
