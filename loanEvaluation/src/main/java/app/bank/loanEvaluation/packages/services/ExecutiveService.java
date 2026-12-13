@@ -1,8 +1,11 @@
 package app.bank.loanEvaluation.packages.services;
 
-import app.bank.loanEvaluation.packages.entities.ExecutiveEntity;
-import app.bank.loanEvaluation.packages.model.*;
-import app.bank.loanEvaluation.packages.repositories.ExecutiveRepository;
+import java.time.LocalDate;
+import java.time.Period;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
@@ -10,12 +13,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import java.time.LocalDate;
-import java.time.Period;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
+import app.bank.loanEvaluation.packages.entities.ExecutiveEntity;
+import app.bank.loanEvaluation.packages.model.ClientDatesEntity;
+import app.bank.loanEvaluation.packages.model.ClientDocumentEntity;
+import app.bank.loanEvaluation.packages.model.ClientEntity;
+import app.bank.loanEvaluation.packages.model.DocumentEntity;
+import app.bank.loanEvaluation.packages.model.LoanEntity;
+import app.bank.loanEvaluation.packages.model.SolicitudeEntity;
+import app.bank.loanEvaluation.packages.repositories.ExecutiveRepository;
 
 @Service
 public class ExecutiveService {

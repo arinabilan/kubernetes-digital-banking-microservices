@@ -1,9 +1,9 @@
 package com.project.simulate.packages.services;
 
-import com.project.simulate.packages.entities.SimulateEntity;
-import com.project.simulate.packages.repositories.SimulateRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.project.simulate.packages.repositories.SimulateRepository;
 
 @Service
 public class SimulateService {
