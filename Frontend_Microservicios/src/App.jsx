@@ -20,7 +20,7 @@ import Observeloan from './components/Observeloan';
 function App() {
   return (
     <Router>
-      <div className = "container">
+      <div className="app-shell">
         
           <Routes>
             <Route path = "/home" element = {<Home/>}>

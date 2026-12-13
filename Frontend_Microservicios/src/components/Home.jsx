@@ -1,181 +1,132 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import homeService from "../services/home.service";
-import clientService from "../services/client.service";
-import Button from '@mui/material/Button';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { Table } from "@mui/material";
-import TableBody from "@mui/material/TableBody";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import TableCell from "@mui/material/TableCell";
-
-
-
-import Paper from "@mui/material/Paper";
-
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import homeService from '../services/home.service';
+import clientService from '../services/client.service';
+import {
+  Box,
+  Button,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from '@mui/material';
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import PeopleAltRoundedIcon from '@mui/icons-material/PeopleAltRounded';
+import PageShell from './common/PageShell';
+import PageHeading from './common/PageHeading';
+import SectionCard from './common/SectionCard';
 
 const Home = () => {
-    const [clients, setClients] = useState([]);
+  const [clients, setClients] = useState([]);
 
-    const navigate = useNavigate;
+  const navigate = useNavigate;
 
-    const init = () => {
-        clientService
-            .getAll()
-            .then((response) => {
-                console.log("Mostrando listado de todos los clientes", response),
-                setClients(response.data)
-            })
-            .catch((error) => {
-                console.log("error", error);
-            });
-    };
+  const init = () => {
+    clientService
+      .getAll()
+      .then((response) => {
+        console.log('Mostrando listado de todos los clientes', response), setClients(response.data);
+      })
+      .catch((error) => {
+        console.log('error', error);
+      });
+  };
 
-    useEffect(() => {
-        init();
-    }, []);
+  useEffect(() => {
+    init();
+  }, []);
 
-    return(
-        <TableContainer component={Paper}>
-      <br />
-      
-      <Link
-        //to="/employee/add"
-        style={{ textDecoration: "none", marginBottom: "1rem" }}
+  return (
+    <PageShell>
+      <PageHeading
+        eyebrow="Administración"
+        title="Directorio de clientes"
+        subtitle="Listado de clientes registrados en el servicio de registro."
+        action={
+          <Link style={{ textDecoration: 'none' }}>
+            <Button variant="contained" color="primary" startIcon={<AddRoundedIcon />}>
+              Añadir
+            </Button>
+          </Link>
+        }
+      />
+
+      <SectionCard
+        title="Clientes registrados"
+        subtitle={`${clients.length} cliente${clients.length === 1 ? '' : 's'} en el listado`}
+        icon={<PeopleAltRoundedIcon sx={{ fontSize: 21 }} />}
+        noPadding
       >
-        <Button
-          variant="contained"
-          color="primary"
-          
-        >
-          Añadir
-        </Button>
-      </Link>
-      <br /> <br />
-      <Table sx={{ minWidth: 650 }} size="small" aria-label="a dense table">
-        <TableHead>
-          <TableRow>
-            <TableCell align="left" sx={{ fontWeight: "bold" }}>
-              Rut
-            </TableCell>
-            <TableCell align="left" sx={{ fontWeight: "bold" }}>
-              Nombre
-            </TableCell>
-            <TableCell align="right" sx={{ fontWeight: "bold" }}>
-              Apellido
-            </TableCell>
-            <TableCell align="right" sx={{ fontWeight: "bold" }}>
-              Nacimiento
-            </TableCell>
-            <TableCell align="right" sx={{ fontWeight: "bold" }}>
-              Email
-            </TableCell>
-            <TableCell align="left" sx={{ fontWeight: "bold" }}>
-              Operaciones
-            </TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {clients.map((client) => (
-            <TableRow
-              key={client.id}
-              sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-            >
-              <TableCell align="left">{client.rut}</TableCell>
-              <TableCell align="left">{client.name}</TableCell>
-              <TableCell align="right">{client.surname}</TableCell>
-              <TableCell align="right">{client.birthday}</TableCell>
-              <TableCell align="right">{client.email}</TableCell>
-              <TableCell>
-                <Button
-                  variant="contained"
-                  color="info"
-                  size="small"
-                  onClick={() => handleEdit(client.id)}
-                  style={{ marginLeft: "0.5rem" }}
-                  
-                >
-                  Editar
-                </Button>
-
-                <Button
-                  variant="contained"
-                  color="error"
-                  size="small"
-                  onClick={() => handleDelete(client.id)}
-                  style={{ marginLeft: "0.5rem" }}
-                  
-                >
-                  Eliminar
-                </Button>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
-    );
+        {clients.length > 0 ? (
+          <TableContainer>
+            <Table sx={{ minWidth: 850 }} size="small" aria-label="Listado de clientes">
+              <TableHead>
+                <TableRow>
+                  <TableCell align="left">Rut</TableCell>
+                  <TableCell align="left">Nombre</TableCell>
+                  <TableCell align="right">Apellido</TableCell>
+                  <TableCell align="right">Nacimiento</TableCell>
+                  <TableCell align="right">Email</TableCell>
+                  <TableCell align="left">Operaciones</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {clients.map((client) => (
+                  <TableRow key={client.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                    <TableCell align="left" sx={{ fontWeight: 600, color: '#0F2942' }}>
+                      {client.rut}
+                    </TableCell>
+                    <TableCell align="left">{client.name}</TableCell>
+                    <TableCell align="right">{client.surname}</TableCell>
+                    <TableCell align="right" sx={{ color: '#64748B' }}>
+                      {client.birthday}
+                    </TableCell>
+                    <TableCell align="right" sx={{ color: '#64748B' }}>
+                      {client.email}
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1}>
+                        <Button
+                          variant="contained"
+                          color="info"
+                          size="small"
+                          onClick={() => handleEdit(client.id)}
+                        >
+                          Editar
+                        </Button>
+                        <Button
+                          variant="contained"
+                          color="error"
+                          size="small"
+                          onClick={() => handleDelete(client.id)}
+                        >
+                          Eliminar
+                        </Button>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        ) : (
+          <Box sx={{ px: 2, py: 6, textAlign: 'center' }}>
+            <PeopleAltRoundedIcon sx={{ fontSize: 40, color: '#94A3B8', mb: 1 }} />
+            <Typography sx={{ fontWeight: 700, color: '#0F2942', mb: 0.5 }}>
+              No hay clientes registrados
+            </Typography>
+            <Typography sx={{ color: '#64748B', fontSize: '0.86rem' }}>
+              Los clientes aparecerán aquí cuando se registren.
+            </Typography>
+          </Box>
+        )}
+      </SectionCard>
+    </PageShell>
+  );
 };
 
 export default Home;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-const theme = createTheme({
-    palette: {
-      primary: {
-        main: '#1976d2', // Color principal personalizado
-      },
-      secondary: {
-        main: '#d32f2f', // Color secundario personalizado
-      },
-    },
-  });
-  
-  function Home() {
-    return (
-      <ThemeProvider theme={theme}>
-        <div>
-          <h1>Hola Mundo con Material UI</h1>
-          <Button variant="contained" color="primary">
-            ¡Click Me!
-          </Button>
-          <Button variant="outlined" color="secondary">
-            Secundario
-          </Button>
-        </div>
-      </ThemeProvider>
-    );
-}
-
-export default Home;
-*/

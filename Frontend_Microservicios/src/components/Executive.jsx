@@ -1,75 +1,90 @@
-import React, { useState } from "react";
-import executiveService from "../services/executive.service";
-import { TextField, Button, Typography, Container } from '@mui/material';
+import React, { useState } from 'react';
+import executiveService from '../services/executive.service';
+import { Alert, Box, Button, Stack, TextField } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import AuthLayout from './common/AuthLayout';
 
 const Executive = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+  const [error, setError] = useState('');
 
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const navigate = useNavigate();
-    const [error, setError] = useState('');
+  const handleLogin = (event) => {
+    event.preventDefault();
 
+    executiveService
+      .loginExecutive({ email, password })
+      .then((response) => {
+        console.log('Inicio de sesión exitoso:', response.data);
 
-    const handleLogin = (event) => {
-        event.preventDefault();
+        localStorage.setItem('userExecutive', JSON.stringify(response.data));
 
-        executiveService
-        .loginExecutive({email, password})
-        .then((response) => {
-            console.log('Inicio de sesión exitoso:', response.data);
+        navigate('/allsolicitudes'); // Redirigir a la página de solicitudes
+      })
+      .catch((error) => {
+        console.error('Error en inicio de sesión:', error);
+        setError('Credenciales incorrectas. Intenta de nuevo.'); // Mostrar error
+      });
+  };
 
-            localStorage.setItem('userExecutive', JSON.stringify(response.data));
+  const handleNavigate = () => {
+    navigate('/');
+  };
 
-            navigate('/allsolicitudes'); // Redirigir a la página de solicitudes
-        })
-        .catch((error) => {
-            console.error('Error en inicio de sesión:', error);
-            setError('Credenciales incorrectas. Intenta de nuevo.'); // Mostrar error
-          });
+  return (
+    <AuthLayout
+      eyebrow="Acceso ejecutivo"
+      title="Iniciar Sesión"
+      subtitle="Ingresa al panel de evaluación de solicitudes de crédito."
+    >
+      <Box component="form" onSubmit={handleLogin} noValidate={false}>
+        <Stack spacing={2}>
+          <TextField
+            label="Email"
+            variant="outlined"
+            type="email"
+            fullWidth
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
+            required
+          />
+          <TextField
+            label="Contraseña"
+            variant="outlined"
+            type="password"
+            fullWidth
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+          />
+          {error && (
+            <Alert severity="error" variant="outlined">
+              {error}
+            </Alert>
+          )}
+        </Stack>
 
-    }
-
-    const handleNavigate = () => {
-      navigate("/");
-    }
-
-    return (
-        <Container maxWidth="xs">
-          <Typography variant="h5" gutterBottom>
+        <Stack spacing={1.5} sx={{ mt: 3 }}>
+          <Button type="submit" variant="contained" color="primary" fullWidth size="large">
             Iniciar Sesión
-          </Typography>
-          {error && <Typography color="error">{error}</Typography>}
-          <form onSubmit={handleLogin}>
-            <TextField
-              label="Email"
-              variant="outlined"
-              fullWidth
-              margin="normal"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <TextField
-              label="Contraseña"
-              variant="outlined"
-              type="password"
-              fullWidth
-              margin="normal"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            <Button type="submit" variant="contained" color="primary" fullWidth>
-              Iniciar Sesión
-            </Button>
-            <Button onClick={handleNavigate} type="submit" variant="contained" color="secondary" fullWidth>
-              Volver
-            </Button>
-          </form>
-        </Container>
-      );
-
-}
+          </Button>
+          <Button
+            onClick={handleNavigate}
+            type="submit"
+            variant="outlined"
+            color="primary"
+            fullWidth
+            size="large"
+          >
+            Volver
+          </Button>
+        </Stack>
+      </Box>
+    </AuthLayout>
+  );
+};
 
 export default Executive;
